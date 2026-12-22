@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guillermo Escalante: The open suitcase</title>
+<meta name="claude:search" content="Website concept for an artist portfolio that starts from the visitor. People say what they are looking for, an open suitcase fills with matching pictures, and a short form writes the message to the artist for them. Denim blue, yellow and white, English and Slovenian.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asap:wght@400;600;700&family=Sansita:wght@700;800&display=swap">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+:root{--d:#8fbdea;--y:#ffd21f;--ink:#141c33;--r:#b3271f;--view:#141c33}
+body{background:#fff;color:var(--ink);font:400 17px/1.5 Asap,system-ui,sans-serif}
+h1,h2,h3{font-family:Sansita,system-ui,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(36px,4.6vw,60px)}h2{font-size:clamp(28px,3.4vw,44px)}h3{font-size:24px}
+p{max-width:60ch;text-wrap:pretty}
+.pad{padding-inline:max(16px,5vw,calc((100vw - 1240px)/2))}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border:2px solid var(--ink);border-radius:99px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
+.btn.alt{background:none;color:inherit;border-color:currentColor}
+:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+small{font-size:14px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<style>
+.top{background:var(--d);display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;padding-block:12px}
+.top .name{font:800 24px/1 Sansita,sans-serif;text-decoration:none}
+.top nav{display:flex;flex-wrap:wrap;gap:0 18px;flex:1}
+.top nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}.top nav a:hover,.top nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.lang{display:flex}.lang button{min-width:44px;min-height:44px;border:0;border-radius:99px;background:none}.lang button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:600}
+@media(max-width:820px){.top{justify-content:space-between}.top nav{order:3;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px}.top nav a{flex:none}}
+</style>
+<header class="top pad" id="top"></header>
+<main id="main" tabindex="-1" style="outline:0"></main>
+<style>
+/* the question and the suitcase */
+.ask{background:var(--d);display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(16px,2.4vw,36px) clamp(36px,5vw,72px)}
+.ask .intro{margin:12px 0 22px}
+.pick{display:grid;gap:10px}
+.pick a{display:flex;align-items:center;min-height:60px;padding:10px 22px;background:#fff;border-radius:16px;font:700 clamp(18px,1.7vw,23px)/1.15 Sansita,sans-serif;text-decoration:none;transition:background .15s,transform .15s}
+.pick a:hover{transform:translateX(5px)}
+.pick a[aria-current]{background:var(--y)}
+@media(max-width:820px){.ask{grid-template-columns:1fr}.pick{grid-template-columns:1fr 1fr}.pick a{padding:12px 14px}.pick a:hover{transform:none}}
+.case{position:relative;aspect-ratio:10/8.6;width:100%;max-width:720px;margin-inline:auto}
+.lid{position:absolute;inset:0 4% 30%;border-radius:26px 26px 6px 6px;background:repeating-linear-gradient(90deg,#d9a48f 0 13px,#cd9580 13px 26px);border:14px solid #a4683a;border-bottom-width:6px;box-shadow:inset 0 14px 24px #6b352966}
+.tray{position:absolute;inset:66% 0 5%;border-radius:8px 8px 26px 26px;background:linear-gradient(#b87846,#99602f);border-top:9px solid #d9a06c;z-index:20}
+.tray::before,.tray::after{content:"";position:absolute;top:-16px;width:9%;height:30%;background:linear-gradient(#f5e6b8,#c9a95a);border-radius:5px}.tray::before{left:17%}.tray::after{right:17%}
+.grip{position:absolute;left:37%;right:37%;bottom:14%;height:34%;border:11px solid #5b2d17;border-top-width:0;border-radius:0 0 26px 26px}
+.shade{position:absolute;left:2%;right:2%;bottom:0;height:9%;background:#5f8fc0;border-radius:50%}
+.card{position:absolute;display:block;left:calc(var(--x)*1%);top:calc(var(--t)*1%);width:calc(var(--s)*1%);transform:rotate(calc(var(--a)*1deg));background:#fff;padding:1.3%;box-shadow:0 3px 9px #14203355;animation:pop .5s cubic-bezier(.2,.9,.3,1.15) backwards;animation-delay:calc(var(--i)*55ms)}
+.card.over{z-index:30}
+.card img{width:100%;aspect-ratio:var(--ar);object-fit:cover}
+.card:hover,.card:focus-visible{z-index:40;transform:rotate(0) scale(1.06)}
+@keyframes pop{from{transform:translateY(90%) rotate(0);opacity:0}}
+/* offers */
+.offers{padding-block:clamp(38px,5vw,76px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:clamp(28px,3vw,40px) clamp(18px,2.4vw,32px)}
+.offers h2{grid-column:1/-1}
+.offer{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.offer img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.offer h3{margin-top:6px}.offer .row{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.offer .row>a:not(.btn){min-height:44px;display:flex;align-items:center;font-weight:600}
+/* message helper */
+.msg{background:var(--y);padding-block:clamp(38px,5vw,76px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(24px,5vw,80px);align-items:start}
+.msg .hd{grid-column:1/-1}.msg .hd p{margin-top:8px}
+.msg form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.msg label{display:grid;gap:5px;font-weight:600}.msg .w{grid-column:1/-1}
+.msg input,.msg select{width:100%;min-height:48px;padding:8px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;font-size:17px;font-weight:400}
+.letter{background:#fff;padding:clamp(18px,2.4vw,32px);border-radius:4px;transform:rotate(.6deg);box-shadow:0 6px 0 #d9a900}
+.letter pre{margin:0 0 18px;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;min-height:9em}
+.mailrow{display:flex;flex-wrap:wrap;gap:10px}.addr{margin:14px 0 6px;font-weight:700;overflow-wrap:anywhere}.soon{font-size:15px}
+@media(max-width:820px){.msg{grid-template-columns:1fr}}
+@media(max-width:420px){.msg form{grid-template-columns:1fr}}
+/* everything, about */
+.every{padding-block:clamp(38px,5vw,76px)}
+.every ul{margin-top:18px;columns:2 300px;column-gap:clamp(24px,5vw,80px)}
+.every li{break-inside:avoid;border-top:2px solid var(--ink)}
+.every li a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding-block:13px;text-decoration:none}
+.every li b{font:700 22px/1.2 Sansita,sans-serif}.every li a:hover b{text-decoration:underline;text-underline-offset:5px}
+.about{background:var(--d);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(36px,5vw,72px)}
+.about img{width:100%;border-radius:14px;aspect-ratio:4/3;object-fit:cover;object-position:50% 40%}
+.about p{margin:14px 0 20px}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+/* branch page */
+.bh{background:var(--d);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px clamp(24px,5vw,80px);align-items:end;padding-block:clamp(20px,3vw,48px) clamp(32px,4vw,60px)}
+.bh .line{font-size:clamp(19px,1.8vw,23px);font-weight:600;margin-top:10px}
+.bh .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+@media(max-width:760px){.bh{grid-template-columns:1fr}}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:clamp(24px,3vw,40px) clamp(14px,2vw,28px);padding-block:clamp(28px,4vw,60px)}
+.shop .zoom img{aspect-ratio:1;object-fit:cover;border-radius:10px}
+.shop.few{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}.shop.few .zoom img{aspect-ratio:4/3}
+.shop.one{grid-template-columns:minmax(0,800px)}.shop.one .zoom img{aspect-ratio:auto}
+.shop .btn{min-height:44px;margin-top:8px;padding:6px 16px}
+figcaption{padding-top:8px;line-height:1.35}
+@media(max-width:560px){.shop:not(.few,.one){grid-template-columns:1fr 1fr}.shop figcaption{font-size:15px}.shop .btn{font-size:15px;padding:6px 12px}}
+.note{padding-bottom:clamp(28px,4vw,60px)}
+.share{margin:0}
+footer{background:var(--ink);color:#fff;padding-block:24px}footer p{font-size:15px;max-width:none}
+</style>
+<footer class="pad"><p id="foot"></p></footer>
+<script src="assets/content.js"></script>
+<script>
+{
+  const S = SITE, t = S.t, u = S.u, $ = s => document.querySelector(s);
+  const L = (en, sl) => ({ en, sl });
+  const T = {
+    q: L('What are you looking for?', 'Kaj iščeš?'),
+    all: L('Everything I do', 'Vse, kar počnem'),
+    here: L('For you', 'Zate'),
+    askThis: L('Ask about this', 'Povprašaj'), see: L('See more', 'Poglej več'), price: L('Ask for the price', 'Povprašaj po ceni'),
+    msg: L('Let’s write to Guillermo', 'Napišiva Guillermu'), msgP: L('Fill in what you know. The message writes itself.', 'Izpolni, kar že veš. Sporočilo se napiše samo.'),
+    open: L('Open in email', 'Odpri v e-pošti'), copy: L('Copy the message', 'Kopiraj sporočilo'), copied: L('Message copied', 'Sporočilo kopirano'),
+    about: L('Who am I?', 'Kdo sem?'), aboutB: L('Read my story', 'Preberi mojo zgodbo')
+  };
+  const F = {
+    what: L('What', 'Kaj'), when: L('When', 'Kdaj'), where: L('Where', 'Kje'), people: L('How many people', 'Koliko ljudi'), age: L('Age of the group', 'Starost skupine'),
+    topic: L('What it is about', 'O čem'), tongue: L('Language', 'Jezik'), name: L('Your name', 'Tvoje ime')
+  };
+  const who = [
+    { id: 'for-home', b: L('Something beautiful for my home', 'Nekaj lepega za dom'), f: ['name'],
+      say: L('I would like to ask about this: ', 'Zanima me: '),
+      cards: ['net-green', 'cajal2', 'neuron-violet', 'micro6546', 'seer', 'neuron-red'],
+      o: [['paintings', 'neuron-violet', L('Original paintings and drawings', 'Originalne slike in risbe'), L('Batik, watercolour, acrylic and drawing. Neurons, cells, animals.', 'Batik, akvarel, akril in risba. Nevroni, celice, živali.')],
+          ['paintings', 'prints', L('Prints of painting details', 'Odtisi detajlov s slik'), L('A detail of a painting, as a print.', 'Detajl slike kot odtis.')],
+          ['ceramics', 'stall', L('Useful pottery and sculpture', 'Uporabna lončenina in skulpture'), L('Cups, bowls and plates, usually with some words written on them.', 'Skodelice, sklede in krožniki, običajno z zapisanimi besedami.')]] },
+    { id: 'for-events', b: L('A show for our event', 'Nastop za naš dogodek'), f: ['when', 'where', 'people', 'name'],
+      say: L('We would like to invite you to our event. We are interested in: ', 'Radi bi te povabili na naš dogodek. Zanima nas: '),
+      cards: ['deer', 'drum10', 'forest', 'bluemask', 'flute7', 'fluteback'],
+      o: [['performances', 'forest', L('Mask performance', 'Performans z maskami'), L('Spirits from the forest, wandering through your town, square or festival.', 'Duhovi iz gozda, ki tavajo po vašem mestu, trgu ali festivalu.')],
+          ['music', 'suitcase', L('Solo concert', 'Solo koncert'), L('Songs collected through a life of travelling, on guitar, flutes and percussion.', 'Pesmi, zbrane v življenju na poti, s kitaro, flavtami in tolkali.')],
+          ['music', 'flutehat', L('Concert with a band', 'Koncert z zasedbo'), L('Burja Latina or Polen Latino, including traditional Colombian music.', 'Burja Latina ali Polen Latino, tudi s tradicionalno kolumbijsko glasbo.')]] },
+    { id: 'for-groups', b: L('A workshop for our group', 'Delavnico za našo skupino'), f: ['when', 'where', 'people', 'age', 'name'],
+      say: L('We would like to book this for our group: ', 'Za našo skupino bi radi naročili: '),
+      cards: ['paint14', 'bluemask', 'carnival', 'sewing', 'establo', 'stall'],
+      o: [['workshops', 'stall', L('Clay workshop', 'Delavnica z glino'), L('Creativity first, with technical knowledge if you want it.', 'Najprej ustvarjalnost, po želji tudi tehnično znanje.')],
+          ['workshops', 'bluemask', L('Mask workshop', 'Delavnica mask'), L('From the carnival traditions of Argentina, Chile and a little bit of Slovenia.', 'Iz karnevalskih tradicij Argentine, Čila in malo tudi Slovenije.')],
+          ['talks', 'preseren', L('Cultural sensitivity training', 'Usposabljanje za kulturno občutljivost'), L('For teams and organisations, from someone who has lived in many cultures.', 'Za ekipe in organizacije, z nekom, ki je živel v mnogih kulturah.')]] },
+    { id: 'for-thinking', b: L('Someone to think with', 'Sogovornika za razmislek'), f: ['topic', 'tongue', 'name'],
+      say: L('I am interested in: ', 'Zanima me: '),
+      cards: ['preseren', 'selfport', 'mano', 'paint4183', 'scarf', 'leaf'],
+      o: [['talks', 'scarf', L('Coaching and advice', 'Coaching in svetovanje'), L('Decisions, organisation and meaning, for organisations, collectives and individuals.', 'Odločitve, organizacija in smisel, za organizacije, kolektive in posameznike.')],
+          ['talks', 'paint4183', L('Personal assistance for creators', 'Osebna pomoč ustvarjalcem'), L('For people who have no time to do everything they are doing.', 'Za ljudi, ki nimajo časa za vse, kar počnejo.')],
+          ['talks', 'carnival', L('Traditional handmade objects', 'Tradicionalni ročno izdelani predmeti'), L('Anthropological research and sourcing from European cultures.', 'Antropološko raziskovanje in iskanje predmetov evropskih kultur.')]] }
+  ];
+  const home4 = { paintings: 0, ceramics: 0, performances: 1, music: 1, workshops: 2, talks: 3, texts: 3, bio: 3 };
+  // x, top, width, angle, aspect, lies in front of the suitcase
+  const spots = [[10, 9, 35, -6, '4/3'], [40, 5, 24, 4, '3/4'], [60, 12, 31, 7, '4/3'], [21, 34, 24, 5, '1'], [66, 57, 28, -7, '4/3', 1], [5, 63, 25, 8, '1', 1]];
+
+  let st = { w: 0, what: '', v: {} }, wasHome = null;
+  const save = () => { try { sessionStorage.setItem('ge-msg', JSON.stringify(st)); } catch (e) {} };
+  const cur = () => who[st.w];
+  const whats = () => cur().o.map(o => t(o[2]));
+  const body = () => {
+    const c = cur(), val = k => (st.v[k] || '').trim(), sl = S.lang() === 'sl';
+    const lines = c.f.filter(k => k !== 'name' && val(k)).map(k => `${t(F[k])}: ${val(k)}`);
+    return `${sl ? 'Pozdravljen, Guillermo!' : 'Hello Guillermo,'}\n\n${t(c.say)}${st.what || whats()[0]}.${lines.length ? '\n\n' + lines.join('\n') : ''}\n\n${sl ? 'Lep pozdrav' : 'Best regards'}${val('name') ? ',\n' + val('name') : ''}`;
+  };
+  const esc = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const composer = () => {
+    const c = cur(), w = whats(); if (!st.what) st.what = w[0]; if (!w.includes(st.what)) w.unshift(st.what);
+    return `<section class="msg pad" id="write"><div class="hd"><h2>${t(T.msg)}</h2><p>${t(T.msgP)}</p></div>
+      <form><label class="w" for="f-what">${t(F.what)}<select id="f-what">${w.map(x => `<option ${x === st.what ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
+      ${c.f.map(k => `<label for="f-${k}" ${k === 'name' || k === 'topic' ? 'class="w"' : ''}>${t(F[k])}<input id="f-${k}" value="${esc(st.v[k] || '')}" ${k === 'name' ? 'autocomplete="name"' : 'autocomplete="off"'}></label>`).join('')}</form>
+      <div class="letter"><pre id="letter"></pre><div class="mailrow"><a class="btn" id="send" href="#write">${t(T.open)}</a><button class="btn alt" id="copy">${t(T.copy)}</button></div><p class="addr">${S.email}</p><p class="soon">${u('wa')}<br>${u('ig')}</p></div></section>`;
+  };
+  const letter = () => { const l = $('#letter'); if (!l) return; l.textContent = body(); $('#send').href = S.mail(st.what, body()); save(); };
+
+  const home = () => {
+    const c = cur();
+    return `<section class="ask pad"><div><h1>${t(T.q)}</h1><p class="intro">${t(S.tagline)}</p><nav class="pick" aria-label="${t(T.q)}">${who.map((x, i) => `<a id="p${i}" href="#${x.id}" ${i === st.w ? 'aria-current="true"' : ''}>${t(x.b)}</a>`).join('')}</nav></div>
+      <div class="case"><div class="shade"></div><div class="lid"></div>${c.cards.map((n, i) => { const p = spots[i], b = S.branches.find(b => b.imgs.includes(n)); return `<button class="card zoom ${p[5] ? 'over' : ''}" data-zoom="${n}" style="--x:${p[0]};--t:${p[1]};--s:${p[2]};--a:${p[3]};--ar:${p[4]};--i:${i};cursor:zoom-in">${S.img(n)}</button>`; }).join('')}<div class="tray"><div class="grip"></div></div></div></section>
+    <section class="offers pad"><h2>${t(c.b)}</h2>${c.o.map((o, i) => `<div class="offer">${S.img(o[1], '', 'loading="lazy"')}<h3>${t(o[2])}</h3><p>${t(o[3])}</p><div class="row"><button class="btn" data-what="${i}">${t(T.askThis)}</button><a href="#${o[0]}">${t(T.see)}</a></div></div>`).join('')}</section>
+    ${composer()}
+    <section class="every pad"><h2>${t(T.all)}</h2><ul>${S.branches.map(b => `<li><a href="#${b.id}"><b>${t(b.name)}</b><span>${t(b.line)}</span></a></li>`).join('')}</ul></section>
+    <section class="about pad">${S.img('selfport', null, 'loading="lazy"')}<div><h2>${t(T.about)}</h2><p>${t(S.by('bio').body)}</p><a class="btn" href="#bio">${t(T.aboutB)}</a></div></section>`;
+  };
+  const branch = b => {
+    const shop = b.id === 'paintings', n = b.imgs.length;
+    return `<article><header class="bh pad"><div><h1>${t(b.name)}</h1><p class="line">${t(b.line)}</p></div><div><p>${t(b.body)}</p><div class="cta"><button class="btn" data-write>${t(b.cta)}</button>${S.share(b.id)}</div></div></header>
+      <section class="shop pad ${n < 2 ? 'one' : n < 5 ? 'few' : ''}">${b.imgs.map(x => shop ? S.fig(x).replace('</figure>', `<button class="btn alt" data-art="${x}">${t(T.price)}</button></figure>`) : S.fig(x)).join('')}</section>
+      ${b.note ? `<p class="note pad" style="max-width:none">${t(b.note)}</p>` : ''}${composer()}</article>
+      <section class="every pad"><h2>${t(T.all)}</h2><ul>${S.branches.filter(x => x !== b).map(x => `<li><a href="#${x.id}"><b>${t(x.name)}</b><span>${t(x.line)}</span></a></li>`).join('')}</ul></section>`;
+  };
+
+  const draw = () => {
+    const h = location.hash.slice(1), b = S.by(h), i = who.findIndex(x => x.id === h);
+    if (i >= 0) { if (i !== st.w) st.what = ''; st.w = i; }
+    if (b && home4[b.id] !== st.w) { st.w = home4[b.id]; st.what = ''; }
+    if (b && !st.what) { const o = cur().o.find(o => o[0] === b.id); if (o) st.what = t(o[2]); }
+    document.documentElement.lang = S.lang();
+    document.title = b ? `${t(b.name)} | ${S.name}` : S.name;
+    $('#top').innerHTML = `<a class="name" href="#top">${S.name}</a><nav aria-label="${t(T.all)}">${S.branches.map(x => `<a href="#${x.id}" ${x === b ? 'aria-current="page"' : ''}>${t(x.short)}</a>`).join('')}</nav>${S.langs2()}`;
+    $('#main').innerHTML = b ? branch(b) : home();
+    $('#foot').textContent = `© ${S.name}. ${u('concept')}`;
+    letter();
+    return !b;
+  };
+  const start = d => {
+    if (d && d.v && who[d.w]) st = d;
+    wasHome = draw();
+    addEventListener('hashchange', () => {
+      if (location.hash === '#main') return;
+      const id = document.activeElement?.id, isHome = draw();
+      if (isHome && wasHome && /^p\d$/.test(id)) document.getElementById(id)?.focus({ preventScroll: true }); else scrollTo(0, 0);
+      wasHome = isHome;
+    });
+    addEventListener('relang', () => { st.what = ''; draw(); });
+    document.addEventListener('input', e => {
+      const k = (e.target.id || '').replace(/^f-/, ''); if (k === e.target.id) return;
+      if (k === 'what') st.what = e.target.value; else st.v[k] = e.target.value;
+      letter();
+    });
+    document.addEventListener('submit', e => e.preventDefault());
+    const go = () => $('#write').scrollIntoView({ behavior: 'smooth' });
+    const set = w => { st.what = w; $('#write').outerHTML = composer(); letter(); go(); };
+    document.addEventListener('click', e => {
+      const q = s => e.target.closest(s);
+      if (q('[data-what]')) set(t(cur().o[+q('[data-what]').dataset.what][2]));
+      else if (q('[data-art]')) { const n = q('[data-art]').dataset.art; set(`${S.capt(n)} (${n})`); }
+      else if (q('[data-write]')) go();
+      else if (q('#copy')) { const c = q('#copy'); navigator.clipboard?.writeText(body()).then(() => { c.textContent = t(T.copied); setTimeout(() => c.textContent = t(T.copy), 1800); }, () => {}); }
+    });
+  };
+  let kept = null; try { kept = JSON.parse(sessionStorage.getItem('ge-msg')); } catch (e) {}
+  start(kept);
+}
+</script>
+<script>
+/* Only for the concept switcher (index.html): report the open view. Remove in the final site. */
+{ const tell = () => parent !== self && parent.postMessage({ view: location.hash.slice(1) }, '*'); addEventListener('hashchange', tell); tell(); }
+</script>
+</body>
+</html>

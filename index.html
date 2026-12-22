@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guillermo Escalante website concepts</title>
+<meta name="claude:search" content="Three website concepts for an artist portfolio, shown live on one page with a switcher at the top: The neuron, The epic life and The open suitcase. Each concept is a working site in English and Slovenian where every art form has its own link.">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+html{color-scheme:light}
+body{display:grid;grid-template-rows:auto minmax(0,1fr);background:#111;color:#fff;font:600 16px/1.2 system-ui,sans-serif}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+a{display:flex;align-items:center;justify-content:center;gap:.45em;min-height:52px;padding:6px 8px;color:#fff;text-align:center;text-decoration:none}
+a:hover{background:#333}
+a[aria-current]{background:#fff;color:#111}
+a:focus-visible{outline:3px solid #ffd21f;outline-offset:-4px}
+iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+@media(max-width:560px){a{font-size:14px}a span{display:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Concepts">
+<a href="#neuron">1. Neuron</a>
+<a href="#epic">2. Epic life</a>
+<a href="#suitcase">3. Suitcase</a>
+</nav>
+<iframe id="view" title="Website concept" src="about:blank"></iframe>
+<script>
+{
+  // #epic opens a concept, #epic-music opens one branch of it
+  const f = document.getElementById('view'), names = ['neuron', 'epic', 'suitcase'];
+  let shown = '', now = '';
+  const open = () => {
+    const h = location.hash.slice(1), c = names.find(n => h === n || h.startsWith(n + '-')) || 'neuron', view = h.slice(c.length + 1);
+    document.querySelectorAll('nav a').forEach(a => a.hash === '#' + c ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    if (c === shown && view === now) return;
+    shown = c; now = view;
+    f.contentWindow.location.replace(new URL(c + '.html' + (view ? '#' + view : ''), document.baseURI).href);
+  };
+  addEventListener('message', e => {
+    if (e.source !== f.contentWindow || typeof e.data?.view !== 'string') return;
+    now = /^[a-z][a-z-]*$/.test(e.data.view) && e.data.view !== 'top' && e.data.view !== 'main' && e.data.view !== 'write' ? e.data.view : '';
+    location.replace('#' + shown + (now ? '-' + now : ''));
+  });
+  addEventListener('hashchange', open);
+  open();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guillermo Escalante: The neuron</title>
+<meta name="claude:search" content="Website concept for an artist portfolio. The home page is one of the artist's neuron paintings, and lettered tags on its branches open his paintings, ceramics, mask performances, music, workshops, talks, texts and story. Orange batik colours, white pages, English and Slovenian.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@1,500;1,800&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+:root{--o:#f5822a;--g:#125a46;--m:#a80f4a;--ink:#17110d;--view:#17110d}
+body{background:#fff;color:var(--ink);font:400 18px/1.5 "Alegreya Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;font-style:italic;font-weight:800;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,48px)}
+p{max-width:62ch;text-wrap:pretty}
+.pad{padding-inline:max(16px,5vw,calc((100vw - 1240px)/2))}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 18px;border:2px solid var(--m);background:var(--m);color:#fff;font-weight:700;text-decoration:none}
+.btn.alt{background:none;color:inherit;border-color:currentColor}
+:focus-visible{outline:3px solid var(--m);outline-offset:3px}
+small{font-size:14px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<style>
+.top{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between;padding-block:14px}
+.top a.name{font:italic 800 clamp(26px,3.6vw,44px)/1 Alegreya,serif;text-decoration:none}
+.lang{display:flex;gap:4px}.lang button{min-height:44px;padding:0 10px;border:0;background:none;border-bottom:3px solid transparent}.lang button[aria-pressed=true]{border-color:var(--m);font-weight:700}
+</style>
+<header class="top pad" id="top"></header>
+<main id="main" tabindex="-1" style="outline:0"></main>
+<style>
+/* home: the painting is the menu */
+.lead{padding-bottom:16px;font-size:clamp(17px,1.6vw,20px)}
+.stage{position:relative;height:clamp(500px,calc(100svh - 150px),980px);overflow:hidden;container-type:size;background:var(--o)}
+.plate{--w:max(100cqw,61.12cqh);--h:calc(var(--w)/.6112);position:absolute;width:var(--w);height:var(--h);left:calc(50cqw - var(--w)/2);top:clamp(100cqh - var(--h),50cqh - .625*var(--h),0px);transition:transform .55s cubic-bezier(.6,0,.8,.4),opacity .55s}
+.plate>img{width:100%;height:100%}
+.plate.go{transform:scale(3.2);opacity:.2}
+.tag{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);transform:translate(-50%,-50%);display:flex;align-items:baseline;gap:9px;min-height:44px;padding:7px 14px 8px;background:#fff;text-decoration:none;font-weight:700;white-space:nowrap;box-shadow:3px 3px 0 var(--ink);transition:background .15s,color .15s}
+.tag i{font:italic 800 26px/1 Alegreya,serif;color:var(--m)}
+.tag.main{font-size:clamp(18px,2.1vw,25px)}.tag.main i{font-size:clamp(28px,3vw,38px)}
+.tag:hover,.tag:focus-visible{background:var(--ink);color:#fff}.tag:hover i,.tag:focus-visible i{color:var(--o)}
+@container (max-aspect-ratio:85/100){.tag{left:calc(var(--mx)*1%);top:calc(var(--my)*1%)}}
+/* home: the four main branches */
+.mains{padding-block:clamp(40px,6vw,84px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(16px,2.4vw,32px)}
+.mains a{text-decoration:none;display:block}
+.mains img{width:100%;height:100%;object-fit:cover}
+.mains .pic{overflow:hidden;background:var(--o)}
+.mains a:nth-child(1){grid-column:span 7}.mains a:nth-child(2){grid-column:span 5}.mains a:nth-child(3){grid-column:span 5}.mains a:nth-child(4){grid-column:span 7}
+.mains .pic{height:clamp(240px,34vw,460px)}
+.mains h2{margin:14px 0 4px;font-size:clamp(26px,3vw,38px)}
+.mains a:hover h2{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+@media(max-width:640px){.mains a:nth-child(n){grid-column:1/-1}}
+.who{background:var(--o);padding-block:clamp(36px,5vw,72px)}
+.who .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,4vw,60px);align-items:center}
+.who img{width:100%;max-height:520px;object-fit:cover;object-position:50% 80%}
+.who p{font-size:19px;margin:14px 0 22px}
+.who .btn{background:var(--ink);border-color:var(--ink)}
+@media(max-width:640px){.who .in{grid-template-columns:1fr}}
+/* branch page */
+.strip{position:relative;height:clamp(96px,15vw,170px);background:url(assets/img/cajal3.jpg) var(--bx) var(--by)/260% auto}
+.strip a{position:absolute;left:max(16px,5vw,calc((100vw - 1240px)/2));bottom:16px;transform:none;top:auto}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,60px);align-items:start;padding-block:clamp(26px,4vw,56px)}
+.head h1{font-size:clamp(36px,5vw,58px)}
+.head .line{font:italic 500 clamp(21px,2.1vw,27px)/1.25 Alegreya,serif;margin:12px 0 18px}
+.head .btn{margin-top:22px}
+.head .zoom img{max-height:76vh;object-fit:contain;object-position:0 0}
+figcaption{padding-top:6px;font-size:16px;line-height:1.35}figcaption small{white-space:nowrap}
+@media(max-width:760px){.head{grid-template-columns:1fr}}
+.wall{columns:3 260px;column-gap:clamp(14px,2vw,28px);padding-bottom:clamp(32px,5vw,72px)}
+.wall figure{break-inside:avoid;margin-bottom:clamp(18px,2.4vw,32px)}
+@media(max-width:600px){.wall{columns:2 130px;column-gap:12px}.wall figcaption{font-size:14px}}
+.give{background:var(--g);color:#fff;padding-block:clamp(34px,5vw,68px)}
+.give .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(26px,4vw,60px)}
+.give.solo .in{grid-template-columns:1fr}
+.give li{font:italic 800 clamp(23px,2.7vw,34px)/1.15 Alegreya,serif;padding-block:12px;border-top:1px solid #ffffff66}
+.give h2{font-size:24px;margin-bottom:12px}
+.give .btn:not(.alt){background:var(--o);border-color:var(--o);color:var(--ink)}
+.give :focus-visible{outline-color:#fff}
+.give .note{margin-top:18px}
+@media(max-width:760px){.give .in{grid-template-columns:1fr}}
+.mailrow{display:flex;flex-wrap:wrap;gap:10px}.addr{margin:14px 0 8px;font-weight:700;overflow-wrap:anywhere}.soon{font-size:16px}
+.share{margin-top:20px}
+.more{padding-block:clamp(32px,4vw,60px)}
+.more ul{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}
+.more .tag{position:static;transform:none;border:2px solid var(--ink)}
+footer{background:var(--ink);color:#fff;padding-block:26px}
+footer p{font-size:16px;max-width:none}
+</style>
+<footer class="pad"><div class="in"><p id="foot"></p></div></footer>
+<script src="assets/content.js"></script>
+<script>
+{
+  const S = SITE, t = S.t, u = S.u, $ = s => document.querySelector(s);
+  // where each tag sits on the painting, in % : wide screens x,y then phones x,y. a, b, c, d sit on the letters he painted
+  const at = { ceramics: [87, 64.6, 78, 64], performances: [9, 65.6, 19, 65], paintings: [49, 69, 58, 71.5], music: [36, 75.4, 31, 77.5], workshops: [17, 51.8, 27, 47], talks: [36, 51.4, 74, 38], texts: [63, 52.2, 75, 51.5], bio: [84, 54.2, 72, 87] };
+  const tag = (b, cls = '') => `<a class="tag ${cls}" href="#${b.id}" style="--x:${at[b.id][0]};--y:${at[b.id][1]};--mx:${at[b.id][2]};--my:${at[b.id][3]}"><i>${b.letter}</i>${t(b.short)}</a>`;
+  const T = {
+    pick: { en: 'Pick a branch.', sl: 'Izberi vejo.' },
+    more: { en: 'Other branches', sl: 'Druge veje' },
+    whoT: { en: 'One life, many branches', sl: 'Eno življenje, veliko vej' },
+    whoB: { en: 'Read my story', sl: 'Preberi mojo zgodbo' }
+  };
+  const cover = { paintings: ['neuron-violet', '50% 60%'], ceramics: ['stall', '50% 60%'], performances: ['deerflute', '45% 40%'], music: ['suitcase', '45% 70%'] };
+
+  const home = () => `
+    <p class="lead pad">${t(S.tagline)} ${t(T.pick)}</p>
+    <nav class="stage" aria-label="${u('all')}"><div class="plate">${S.img('cajal3', '', 'fetchpriority="high"')}${S.branches.map(b => tag(b, b.main ? 'main' : '')).join('')}</div></nav>
+    <section class="pad"><div class="in mains">${S.branches.filter(b => b.main).map(b => `<a href="#${b.id}"><div class="pic">${S.img(cover[b.id][0], '', `loading="lazy" style="object-position:${cover[b.id][1]}"`)}</div><h2>${t(b.name)}</h2><p>${t(b.line)}</p></a>`).join('')}</div></section>
+    <section class="who pad"><div class="in">${S.img('selfport', null, 'loading="lazy"')}<div><h2>${t(T.whoT)}</h2><p>${t(S.by('bio').body)}</p><a class="btn" href="#bio">${t(T.whoB)}</a></div></div></section>
+    <section class="give solo pad"><div class="in"><div><h2>${u('contact')}</h2>${S.contact(S.name)}</div></div></section>`;
+
+  const branch = b => {
+    const p = at[b.id], [first, ...rest] = b.imgs;
+    const pos = v => Math.max(0, Math.min(100, (v - 19) / .62)) + '%';
+    return `
+    <div class="strip" style="--bx:${pos(p[0])};--by:${p[1]}%"><a class="tag" href="#top">${u('all')}</a></div>
+    <article><section class="pad"><div class="in head"><div><h1>${t(b.name)}</h1><p class="line">${t(b.line)}</p><p>${t(b.body)}</p><a class="btn" href="${S.mail(t(b.name))}">${t(b.cta)}</a>${S.share(b.id)}</div>${S.fig(first, '')}</div></section>
+    ${rest.length ? `<section class="pad"><div class="in wall">${rest.map(n => S.fig(n)).join('')}</div></section>` : ''}
+    <section class="give pad ${b.offer.length ? '' : 'solo'}"><div class="in">${b.offer.length ? `<div><h2>${u('offer')}</h2><ul>${b.offer.map(o => `<li>${t(o)}</li>`).join('')}</ul></div>` : ''}<div><h2>${u('contact')}</h2>${S.contact(t(b.name))}${b.note ? `<p class="note">${t(b.note)}</p>` : ''}</div></div></section></article>
+    <nav class="more pad"><div class="in"><h2>${t(T.more)}</h2><ul>${S.branches.filter(x => x !== b).map(x => `<li>${tag(x)}</li>`).join('')}</ul></div></nav>`;
+  };
+
+  const draw = () => {
+    const b = S.by(location.hash.slice(1));
+    document.documentElement.lang = S.lang();
+    document.title = b ? `${t(b.name)} | ${S.name}` : S.name;
+    $('#top').innerHTML = `<a class="name" href="#top">${S.name}</a>${S.langs2()}`;
+    $('#main').innerHTML = b ? branch(b) : home();
+    $('#foot').textContent = `© ${S.name}. ${u('concept')}`;
+  };
+  addEventListener('hashchange', () => { if (location.hash === '#main') return; draw(); scrollTo(0, 0); });
+  addEventListener('relang', draw);
+  // step into the painting before the page opens
+  document.addEventListener('click', e => {
+    const a = e.target.closest('.stage .tag');
+    if (!a || e.metaKey || e.ctrlKey || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    e.preventDefault();
+    const p = $('.plate'), r = p.getBoundingClientRect(), q = a.getBoundingClientRect();
+    p.style.transformOrigin = `${q.left + q.width / 2 - r.left}px ${q.top + q.height / 2 - r.top}px`;
+    p.classList.add('go');
+    setTimeout(() => location.hash = a.getAttribute('href'), 480);
+  });
+  draw();
+}
+</script>
+<script>
+/* Only for the concept switcher (index.html): report the open view. Remove in the final site. */
+{ const tell = () => parent !== self && parent.postMessage({ view: location.hash.slice(1) }, '*'); addEventListener('hashchange', tell); tell(); }
+</script>
+</body>
+</html>
