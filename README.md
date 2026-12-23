@@ -1,15 +1,12 @@
-# Guillermo Escalante: website concepts
+# Guillermo Escalante: website
 
-Three concepts for an artist portfolio, as static HTML in English and Slovenian.
+Static website in English and Slovenian, with one page (and one link) for each branch of his work.
 
-- `index.html`: switcher that shows all three
-- `neuron.html`: concept 1, the neuron
-- `epic.html`: concept 2, the epic life
-- `suitcase.html`: concept 3, the open suitcase
-- `assets/content.js`: all texts, captions and photo credits
+- `source/build.py`: all texts, captions, photo groups and photo credits. Change them there, then run `python3 source/build.py` (needs Pillow). It writes every `index.html`.
+- `assets/site.css`, `assets/site.js`: look and behaviour
+- `assets/comment.js`: comment mode for feedback. Add `?comment` to any address to open it.
+- `concepts.html`: the three concepts from stage 1 (`neuron.html`, `epic.html`, `suitcase.html`)
 
-Every branch has its own link, for example `neuron.html#music` or `index.html#epic-paintings`.
-
-These are drafts, so the pages ask search engines not to list them. Remove the `robots` tag in each HTML file before launch.
+Before launch: remove the `robots` tag from `source/build.py`, remove `assets/comment.js` and its script tag, delete the concepts, and set the final address in `BASE`.
 
 Artworks and texts © Guillermo Escalante. Photos © their photographers.

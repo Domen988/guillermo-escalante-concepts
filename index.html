@@ -2,51 +2,34 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Guillermo Escalante website concepts</title>
-<meta name="claude:search" content="Three website concepts for an artist portfolio, shown live on one page with a switcher at the top: The neuron, The epic life and The open suitcase. Each concept is a working site in English and Slovenian where every art form has its own link.">
-<style>
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0}
-html{color-scheme:light}
-body{display:grid;grid-template-rows:auto minmax(0,1fr);background:#111;color:#fff;font:600 16px/1.2 system-ui,sans-serif}
-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-a{display:flex;align-items:center;justify-content:center;gap:.45em;min-height:52px;padding:6px 8px;color:#fff;text-align:center;text-decoration:none}
-a:hover{background:#333}
-a[aria-current]{background:#fff;color:#111}
-a:focus-visible{outline:3px solid #ffd21f;outline-offset:-4px}
-iframe{display:block;width:100%;height:100%;border:0;background:#fff}
-@media(max-width:560px){a{font-size:14px}a span{display:none}}
-</style>
+<title>Guillermo Escalante</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Painter, potter, musician and mask performer from Argentina, living in Ljubljana for 16 years.">
+<meta property="og:title" content="Guillermo Escalante"><meta property="og:description" content="Painter, potter, musician and mask performer from Argentina, living in Ljubljana for 16 years."><meta property="og:image" content="https://domen988.github.io/guillermo-escalante-concepts/assets/art/og.jpg"><meta property="og:url" content="https://domen988.github.io/guillermo-escalante-concepts/"><meta property="og:type" content="website">
+<link rel="icon" href="./assets/art/icon.png">
+<link rel="alternate" hreflang="en" href="https://domen988.github.io/guillermo-escalante-concepts/"><link rel="alternate" hreflang="sl" href="https://domen988.github.io/guillermo-escalante-concepts/sl/">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600&family=Grenze:wght@400;600&display=swap">
+<link rel="stylesheet" href="./assets/site.css">
 </head>
-<body>
-<nav aria-label="Concepts">
-<a href="#neuron">1. Neuron</a>
-<a href="#epic">2. Epic life</a>
-<a href="#suitcase">3. Suitcase</a>
-</nav>
-<iframe id="view" title="Website concept" src="about:blank"></iframe>
-<script>
-{
-  // #epic opens a concept, #epic-music opens one branch of it
-  const f = document.getElementById('view'), names = ['neuron', 'epic', 'suitcase'];
-  let shown = '', now = '';
-  const open = () => {
-    const h = location.hash.slice(1), c = names.find(n => h === n || h.startsWith(n + '-')) || 'neuron', view = h.slice(c.length + 1);
-    document.querySelectorAll('nav a').forEach(a => a.hash === '#' + c ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-    if (c === shown && view === now) return;
-    shown = c; now = view;
-    f.contentWindow.location.replace(new URL(c + '.html' + (view ? '#' + view : ''), document.baseURI).href);
-  };
-  addEventListener('message', e => {
-    if (e.source !== f.contentWindow || typeof e.data?.view !== 'string') return;
-    now = /^[a-z][a-z-]*$/.test(e.data.view) && e.data.view !== 'top' && e.data.view !== 'main' && e.data.view !== 'write' ? e.data.view : '';
-    location.replace('#' + shown + (now ? '-' + now : ''));
-  });
-  addEventListener('hashchange', open);
-  open();
-}
-</script>
+<body class="m-sand" data-page="Home">
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<header class="hero" data-c="Opening"><p class="langs" data-c="Language switch"><a href="./" lang="en" aria-current=true>English</a><a href="./sl/" lang="sl" >Slovensko</a></p><div class="ink sleep" data-c="Opening drawing"><img src="./assets/art/mindbiz.webp" width="1000" height="866" alt="" fetchpriority="high"></div><h1 data-c="Name">Guillermo Escalante</h1><p class="tag" data-c="Introduction">Painter, potter, musician and mask performer from Argentina, living in Ljubljana for 16 years.</p><nav class="words" data-c="Menu"><a href="./paintings/" >Paintings</a><a href="./ceramics/" >Ceramics</a><a href="./performances/" >Masks</a><a href="./music/" >Music</a><a href="./workshops/" >Workshops</a><a href="./talks/" >Talks</a><a href="./texts/" >Texts</a><a href="./about/" >About</a></nav><p class="btns"><a class="btn" href="#write">Write to me</a></p></header>
+<div class="journey" id="journey" data-c="Journey"><h2 class="sr">My journey</h2><section class="step" data-c="Journey: Buenos Aires"><div class="ink hunter" data-c="Drawing: hunter"><img src="./assets/art/hunter.webp" width="376" height="459" alt="" loading="lazy"></div><p class="place">Buenos Aires</p><h2>A boy who reads</h2><p>I grew up on the poor outskirts of the city, with Indigenous and European ancestry. Books kept me safe. Don Quixote was one of my teachers.</p></section><section class="step" data-c="Journey: Argentina, Patagonia and Chile"><div class="ink rider" data-c="Drawing: rider"><img src="./assets/art/rider.webp" width="476" height="721" alt="" loading="lazy"></div><p class="place">Argentina, Patagonia and Chile</p><h2>Eleven years on the road</h2><p>At 18 I left home for good. I lived in towns, villages and forests, and learned the songs I still play.</p></section><section class="step" data-c="Journey: France, Italy and Croatia"><div class="ink barn" data-c="Drawing: barn"><img src="./assets/art/barn.webp" width="1000" height="849" alt="" loading="lazy"></div><p class="place">France, Italy and Croatia</p><h2>On foot to Tibet, almost</h2><p>My plan was to walk from France to Tibet. I got as far as Split.</p></section><section class="step" data-c="Journey: Ljubljana"><div class="ink stag" data-c="Drawing: stag"><img src="./assets/art/stag.webp" width="448" height="900" alt="" loading="lazy"></div><p class="place">Ljubljana</p><h2>A square with a poet</h2><p>In other capitals, the statues on the main square held weapons. Here I found a poet and his muse. I stayed, and that was 16 years ago.</p></section></div>
+<div class="road" id="road" aria-hidden="true" data-c="Walking figure"><svg viewBox="0 0 1000 12" preserveAspectRatio="none"><path d="M0 6C40 3 70 8 120 6S210 4 260 6 350 9 410 6 500 4 560 6 660 8 720 6 820 3 870 6 960 8 1000 5"/></svg><ol><li>Buenos Aires</li><li>Patagonia</li><li>Chile</li><li>France</li><li>Italy</li><li>Split</li><li>Ljubljana</li></ol><img src="./assets/art/castle2.webp" width="326" height="95" alt="" class="castle" loading="lazy"><span class="me"><span class="flip"><img src="./assets/art/walker.webp" width="267" height="400" alt="" class="legA" ><img src="./assets/art/walker.webp" width="267" height="400" alt="" class="legB" ><img src="./assets/art/walker.webp" width="267" height="400" alt="" class="bod" ></span></span></div>
+<section class="band windows" data-c="Four windows"><a href="./paintings/" data-c="Window: Paintings"><img src="./assets/art/w-paintings.jpg" width="720" height="900" alt="" loading="lazy"><span>Paintings</span></a><a href="./music/" data-c="Window: Music"><img src="./assets/art/w-music.jpg" width="720" height="900" alt="" loading="lazy"><span>Music</span></a><a href="./performances/" data-c="Window: Masks"><img src="./assets/art/w-performances.jpg" width="720" height="900" alt="" loading="lazy"><span>Masks</span></a><a href="./ceramics/" data-c="Window: Ceramics"><img src="./assets/art/w-ceramics.jpg" width="720" height="900" alt="" loading="lazy"><span>Ceramics</span></a></section>
+<section class="band looking" id="looking" data-c="What are you looking for"><h2>What are you looking for?</h2><nav class="picks" data-c="Four questions"><a href="#for-home" data-look="for-home">Something beautiful for my home</a><a href="#for-events" data-look="for-events">A show for our event</a><a href="#for-groups" data-look="for-groups">A workshop for our group</a><a href="#for-thinking" data-look="for-thinking">Someone to think with</a></nav><div class="panel" id="for-home" data-c="Offers: Something beautiful for my home"><div class="offer" data-c="Offer: Original paintings and drawings"><h3>Original paintings and drawings</h3><p>Batik, watercolour, acrylic and ink.</p><p class="btns"><button class="btn" data-ask="for-home" data-what="Original paintings and drawings">Ask about this</button><a class="more" href="./paintings/">See more</a></p></div><div class="offer" data-c="Offer: Prints of painting details"><h3>Prints of painting details</h3><p>A detail of a painting, as a print.</p><p class="btns"><button class="btn" data-ask="for-home" data-what="Prints of painting details">Ask about this</button><a class="more" href="./paintings/">See more</a></p></div><div class="offer" data-c="Offer: Useful pottery and sculpture"><h3>Useful pottery and sculpture</h3><p>Cups, bowls and plates, most with words written on them.</p><p class="btns"><button class="btn" data-ask="for-home" data-what="Useful pottery and sculpture">Ask about this</button><a class="more" href="./ceramics/">See more</a></p></div></div><div class="panel" id="for-events" data-c="Offers: A show for our event"><div class="offer" data-c="Offer: Mask performance"><h3>Mask performance</h3><p>Spirits from the forest, wandering through your town.</p><p class="btns"><button class="btn" data-ask="for-events" data-what="Mask performance">Ask about this</button><a class="more" href="./performances/">See more</a></p></div><div class="offer" data-c="Offer: Solo concert"><h3>Solo concert</h3><p>Songs from a life of travelling, on guitar, flutes and drums.</p><p class="btns"><button class="btn" data-ask="for-events" data-what="Solo concert">Ask about this</button><a class="more" href="./music/">See more</a></p></div><div class="offer" data-c="Offer: Concert with a band"><h3>Concert with a band</h3><p>Burja Latina or Polen Latino.</p><p class="btns"><button class="btn" data-ask="for-events" data-what="Concert with a band">Ask about this</button><a class="more" href="./music/">See more</a></p></div></div><div class="panel" id="for-groups" data-c="Offers: A workshop for our group"><div class="offer" data-c="Offer: Clay workshop"><h3>Clay workshop</h3><p>For creativity, with technical knowledge if you want it.</p><p class="btns"><button class="btn" data-ask="for-groups" data-what="Clay workshop">Ask about this</button><a class="more" href="./workshops/">See more</a></p></div><div class="offer" data-c="Offer: Mask workshop"><h3>Mask workshop</h3><p>From the carnivals of Argentina, Chile and Slovenia.</p><p class="btns"><button class="btn" data-ask="for-groups" data-what="Mask workshop">Ask about this</button><a class="more" href="./workshops/">See more</a></p></div><div class="offer" data-c="Offer: Cultural sensitivity training"><h3>Cultural sensitivity training</h3><p>For teams and organisations.</p><p class="btns"><button class="btn" data-ask="for-groups" data-what="Cultural sensitivity training">Ask about this</button><a class="more" href="./talks/">See more</a></p></div></div><div class="panel" id="for-thinking" data-c="Offers: Someone to think with"><div class="offer" data-c="Offer: Coaching and advice"><h3>Coaching and advice</h3><p>On decisions, organisation and meaning.</p><p class="btns"><button class="btn" data-ask="for-thinking" data-what="Coaching and advice">Ask about this</button><a class="more" href="./talks/">See more</a></p></div><div class="offer" data-c="Offer: Personal assistance for creators"><h3>Personal assistance for creators</h3><p>For people with too much to do.</p><p class="btns"><button class="btn" data-ask="for-thinking" data-what="Personal assistance for creators">Ask about this</button><a class="more" href="./talks/">See more</a></p></div><div class="offer" data-c="Offer: Traditional handmade objects"><h3>Traditional handmade objects</h3><p>I research and find them across European cultures.</p><p class="btns"><button class="btn" data-ask="for-thinking" data-what="Traditional handmade objects">Ask about this</button><a class="more" href="./talks/">See more</a></p></div></div></section>
+<section class="band writer" id="write" data-c="Message writer"><h2>Write to me</h2><p>Fill in what you know. The message writes itself.</p>
+<form id="form" data-look="for-home" data-what="" data-c="Message form"></form>
+<div class="letter" data-c="The finished message"><pre id="letter">Hello Guillermo,</pre></div>
+<p class="btns"><a class="btn" id="send" href="mailto:gui.escalante.art@gmail.com">Open in email</a><button class="btn alt" id="copy">Copy the message</button></p>
+<p data-c="Contact details"><strong>gui.escalante.art@gmail.com</strong><br>WhatsApp, Instagram and Facebook will follow.</p></section>
+<script>window.GE={email:"gui.escalante.art@gmail.com",look:{"for-home": {"say": "I would like to ask about this: ", "f": ["name"], "o": ["Original paintings and drawings", "Prints of painting details", "Useful pottery and sculpture"]}, "for-events": {"say": "We would like to invite you to our event. We are interested in: ", "f": ["when", "where", "people", "name"], "o": ["Mask performance", "Solo concert", "Concert with a band"]}, "for-groups": {"say": "We would like to book this for our group: ", "f": ["when", "where", "people", "age", "name"], "o": ["Clay workshop", "Mask workshop", "Cultural sensitivity training"]}, "for-thinking": {"say": "I am interested in: ", "f": ["topic", "tongue", "name"], "o": ["Coaching and advice", "Personal assistance for creators", "Traditional handmade objects"]}},labels:{"what": "What", "when": "When", "where": "Where", "people": "How many people", "age": "Age of the group", "topic": "What it is about", "tongue": "Language", "name": "Your name"},words:{"hello": "Hello Guillermo,", "bye": "Best regards", "copied": "Copied", "close": "Close", "prev": "Previous", "next": "Next", "ask": "Ask about this"}}</script>
+</main>
+<footer data-c="Footer"><p>© Guillermo Escalante<br>Draft website, December 2026.</p></footer>
+<script src="./assets/site.js"></script>
+<script src="./assets/comment.js"></script>
 </body>
 </html>
